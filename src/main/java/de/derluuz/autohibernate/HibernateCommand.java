@@ -5,6 +5,8 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 
 /**
  * Provides the {@code /autohibernate} command tree:
@@ -17,12 +19,15 @@ import net.minecraft.network.chat.Component;
  */
 public final class HibernateCommand {
 
+    private static final PermissionCheck PERMISSION_CHECK =
+        new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
+
     private HibernateCommand() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             Commands.literal("autohibernate")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(PERMISSION_CHECK))
                 .executes(HibernateCommand::status)
                 .then(Commands.literal("autopause")
                     .then(Commands.literal("true")

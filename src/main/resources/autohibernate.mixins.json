@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "de.derluuz.autohibernate.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "server": [
     "NetworkPipelineInjector",
     "ConsoleWakeupMixin",

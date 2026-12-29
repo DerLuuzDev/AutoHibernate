@@ -65,7 +65,7 @@ public abstract class ServerTickLoopMixin extends ReentrantBlockableEventLoop<Ti
      * only wakes on {@link LockSupport#unpark}.
      */
     @Redirect(
-        method = {"runServer", "run"},
+        method = "runServer",
         at = @At(value = "INVOKE",
                  target = "Lnet/minecraft/server/MinecraftServer;waitUntilNextTick()V"),
         require = 1
